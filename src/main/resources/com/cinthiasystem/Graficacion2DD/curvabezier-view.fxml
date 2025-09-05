@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinthiasystem.Graficacion2DD.Controller.CurvaBezierController">
+    <children>
+        <!-- Título -->
+        <Label layoutX="250.0" layoutY="20.0" text="CURVA DE BÉZIER" textFill="#ed2dc4">
+            <font>
+                <Font name="MT Extra" size="25.0" />
+            </font>
+        </Label>
+
+        <!-- HBox que organiza la interfaz en dos partes -->
+        <HBox layoutX="50.0" layoutY="70.0" spacing="20">
+            <!-- VBox para los controles -->
+            <VBox spacing="10">
+                <Label text="Agregar Punto Anclaje (X,Y):" />
+                <TextField fx:id="tf_punto" prefWidth="100.0" />
+                <Button fx:id="btn_agregar" mnemonicParsing="false" onAction="#clic_agregar" text="Agregar">
+               <font>
+                  <Font name="Bell MT" size="12.0" />
+               </font></Button>
+
+                <Label text="Parámetro t:" />
+                <TextField fx:id="pt" prefWidth="100.0" text="0.001" />
+
+                <Label text="Ancho:" />
+                <TextField fx:id="fancho" prefWidth="100.0" text="7" />
+
+                <Label text="Alto:" />
+                <TextField fx:id="falto" prefWidth="100.0" text="6" />
+
+                <Label text="Escala (1 a px):" />
+                <TextField fx:id="fescala" prefWidth="100.0" text="50" />
+
+                <!-- Botones para interactuar -->
+                <Button fx:id="btn_crear" mnemonicParsing="false" onAction="#clic_crear" text="Crear Curva">
+               <font>
+                  <Font name="Bodoni MT Black" size="12.0" />
+               </font></Button>
+                <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#clic_eliminar" text="Eliminar Punto">
+               <font>
+                  <Font name="Britannic Bold" size="12.0" />
+               </font>
+            </Button>
+            </VBox>
+
+            <!-- Canvas para dibujar la curva (área de visualización) -->
+            <Canvas fx:id="canvas" height="600.0" width="600.0" />
+        </HBox>
+    </children>
+</AnchorPane>
